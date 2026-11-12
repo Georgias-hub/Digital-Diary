@@ -6,50 +6,81 @@
      <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <title>New Entry Page</title>
      <link rel="stylesheet" href="style2.css">
+     <script src="https://kit.fontawesome.com/5de0d7c19a.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
      <header>
-          <h5>My ITOL Vault</h5>
+          <h5>The Digital Vellum</h5>
 
           <nav>
-          <a href=><button>New Entry</button></a>
-         <a href=></a> <!-- icon link -->
-         </nav>
+               <a href="#">Archive</a>
+               <a href="new-entry.html">New Entry</a>
+               <a href="vault.html"><i class="fa-solid fa-circle-user"
+                         style="color: rgb(0, 0, 0); font-size: 20px;"></i></a>
+          </nav>
      </header>
 
      <main>
 
-          <section>
+          <div class="leftside">
+               <div>
+                    <h6>DEPTH INSIGHT</h6>
+                    <p>Write without judgment. The vellum remembers only what you choose to ink.</p>
+               </div>
+          </div>
 
           <form>
 
 
                <div class="title">
-                    <time datetime="2023-10-01">2023-10-01</time>
-                    <input type="text" placeholder="Untitled Entry">
+                    <time datetime="2023-10-01">WEDNESDAY, OCTOBER 1, 2023</time>
+                    <input type="text" placeholder="Untitled Reflection">
                </div>
 
-               <!-- tags -->
-               <textarea placeholder="Reflection..."></textarea>
+               <button id="tag-button"><span><i class="fa-solid fa-plus"></i></span>Add Tag</button>
+               <textarea placeholder="Begin your reflection..."></textarea>
 
           </form>
 
-</section>
+
+          <div class="rightside"></div>
+
 
 
 
      </main>
 
+     <div class="button-container">
+          <div class="links">
+               <div class="iconlink">
+                    <i class="fa-solid fa-image" style=""></i>
+                    <a href="#">Insert Memory</a>
+               </div>
+               <div class="iconlink">
+                    <i class="fa-solid fa-lock" style=""></i>
+                    <a href="#">Private</a>
+               </div>
+          </div>
+
+          <div class="links">
+               <a href="#" id="discard">Discard</a>
+               <button>Save Entry</button>
+          </div>
+     </div>
+
+     <div class=""></div>
+
 
      <footer>
-          <p>2026 My ITOL Vault. Designed for reflection.</p>
+          <p>@ 2026 The Digital Vellum. Designed for reflection.</p>
           <nav>
                <a href="#">Privacy</a>
                <a href="#">Terms</a>
                <a href="#">Archive</a>
           </nav>
      </footer>
+
 
 </body>
 
