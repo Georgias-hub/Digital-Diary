@@ -40,21 +40,10 @@ grid-template-areas: "box1 box1 box2"
 
 #container div {padding: 32px;}
 
-#container div.box1 {grid-area: box1;
+#container div.box {grid-area: box1;
         text-align: left;
      background-color: rgb(240, 242, 247);}
 
-        #container div.box2 {grid-area: box2;
-        text-align: left;
-     background-color: rgb(208, 211, 217);}
-
-        #container div.box3 {grid-area: box3;
-        text-align: left;
-     background-color: rgb(208, 211, 217);}
-
-        #container div.box4 {grid-area: box4;
-        text-align: left;
-     background-color: rgb(240, 242, 247);}
 
         #container div.box5 {grid-area: box5;
         text-align: center;

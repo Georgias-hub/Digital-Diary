@@ -30,23 +30,28 @@
                </div>
           </div>
 
-          <form>
+          <form class="save">
 
 
                <div class="title">
                     <time datetime="2023-10-01">WEDNESDAY, OCTOBER 1, 2023</time>
-                    <input type="text" placeholder="Untitled Reflection">
+                    <input type="text" name="title" id="title" placeholder="Untitled Reflection">
                </div>
 
                <button id="tag-button"><span><i class="fa-solid fa-plus"></i></span>Add Tag</button>
-               <textarea placeholder="Begin your reflection..."></textarea>
+               <textarea id="content" name="content" placeholder="Begin your reflection..."></textarea>
 
           </form>
 
 
           <div class="rightside"></div>
 
+          <!-- 
+          <Input type ="date" name="date" id="date" value="2023-10-01" readonly>
+               <input type="text" name="title" id="title" placeholder="Untitled Reflection">
+               <textarea name="content" id="content" placeholder="Begin your reflection..."></textarea> 
 
+-->
 
 
      </main>
@@ -54,18 +59,18 @@
      <div class="button-container">
           <div class="links">
                <div class="iconlink">
-                    <i class="fa-solid fa-image" style=""></i>
+                    <i class="fa-solid fa-image"></i>
                     <a href="#">Insert Memory</a>
                </div>
                <div class="iconlink">
-                    <i class="fa-solid fa-lock" style=""></i>
+                    <i class="fa-solid fa-lock"></i>
                     <a href="#">Private</a>
                </div>
           </div>
 
           <div class="links">
                <a href="#" id="discard">Discard</a>
-               <button>Save Entry</button>
+               <button class="savebtn">Save Entry</button>
           </div>
      </div>
 
@@ -83,5 +88,42 @@
 
 
 </body>
+<script>
+
+     let entries = [];
+
+     let form = document.querySelector('.save form');
+
+     let saveButton = document.querySelector('.savebtn');
+     saveButton.addEventListener('click', savedEntry);
+
+     let title = document.querySelector('#title');
+    let content = document.querySelector('#content');
+
+     function savedEntry() {
+          console.log(title.value);
+          console.log(content.value);
+          const newEntry = {};
+          entries.push(newEntry);
+          localStorage.setItem('entries', JSON.stringify(newEntry));
+     }
+
+     
+
+     // array to story new entry
+     // object to store title, content, date, and tags
+     //function to push new entry to entries array
+
+
+
+
+
+
+
+
+
+
+
+</script>
 
 </html>

@@ -26,27 +26,21 @@
 
 
           <div id="container">
-               <div class="box1">
+               <div class="box">
                     <p>2023-10-01</p>
                     <h2>Box 1</h2>
                     <p>Reflection text goes here...</p>
                </div>
-               <div class="box2">
-                    <p>2023-10-01</p>
-                    <h2>Box 2</h2>
-                    <p>Reflection text goes here...</p>
+               <div class="box">
+                    
                </div>
-               <div class="box3">
-                    <p>2023-10-01</p>
-                    <h2>Box 3</h2>
-                    <p>Reflection text goes here...</p>
+               <div class="box">
+                    
                </div>
-               <div class="box4">
-                    <p>2023-10-01</p>
-                    <h2>Box 4</h2>
-                    <p>Reflection text goes here...</p>
+               <div class="box">
+                   
                </div>
-               <div class="box5">
+               <div class="box">
                     <p>2023-10-01</p>
                     <h2>Feeling Inspired?</h2>
                     <p>Your Vellum is waiting for its next entry.</p>
@@ -70,5 +64,15 @@
      </footer>
 
 </body>
+<script>
+
+     JSON.parse(localStorage.getItem('entries'));
+
+entries.forEach(entries.slice(0,5)) ;{
+    const box = document.createElement(".box");
+}
+    
+    
+</script>
 
 </html>

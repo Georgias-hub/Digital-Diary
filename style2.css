@@ -160,7 +160,7 @@ align-content: center;
 justify-content: space-evenly;
 color: rgb(119, 120, 123); }
 
-.button-container button {border: 0px solid green;
+.button-container button {
      border-radius: 5px;
 width: 140px;
 padding: 12px;
