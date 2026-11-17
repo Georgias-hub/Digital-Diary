@@ -67,22 +67,19 @@
 <script>
 
 
+JSON.parse(localStorage.getItem('entries'));
 
      function displayEntries() {
-          JSON.parse(localStorage.getItem('entries'));
-          entries.forEach(entries.slice(0, 5)); {
-               const box = document.createElement(".box div");
-          }}
+        
+          entries.forEach(slice(0, 5));
+          document.getElementByClass("box").innerHTML = entryItem;
+          //const box = document.createElement(".container div");
+          }
 
-     // tasks.forEach(function(val, index) {
-     //    const li = document.createElement("li");
-     //  li.textContent = val;
-     //taskList.appendChild(li);
-//function addTask() {
- // let taskInput = document.getElementById("taskInput").value;
- //   tasks.push(taskInput);
+    
 
- // displayTasks();
+
+ 
 </script>
 
 </html>

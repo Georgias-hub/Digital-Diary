@@ -14,9 +14,9 @@
           <h5>The Digital Vellum</h5>
 
           <nav>
-               <a href="#">Archive</a>
+               <a href="vault.html">Archive</a>
                <a href="new-entry.html">New Entry</a>
-               <a href="vault.html"><i class="fa-solid fa-circle-user"
+               <a href="index.html"><i class="fa-solid fa-circle-user"
                          style="color: rgb(0, 0, 0); font-size: 20px;"></i></a>
           </nav>
      </header>
@@ -104,7 +104,8 @@
      let form = document.querySelector('.save form');
 
      let saveButton = document.querySelector('.savebtn');
-     saveButton.addEventListener('click', savedEntry);
+     saveButton.addEventListener('click', () => { savedEntry();
+     displayEntries(); });
 
      let title = document.querySelector('#title');
     let content = document.querySelector('#content');
