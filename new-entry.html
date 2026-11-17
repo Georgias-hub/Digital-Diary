@@ -90,7 +90,16 @@
 </body>
 <script>
 
+//Array
      let entries = [];
+
+     //Object 
+      const newEntry = {
+     date: "",
+     title: "",
+      tags: "",
+      content: ""};
+
 
      let form = document.querySelector('.save form');
 
@@ -105,9 +114,11 @@
           console.log(content.value);
           const newEntry = {};
           entries.push(newEntry);
-          localStorage.setItem('entries', JSON.stringify(newEntry));
+          localStorage.setItem('entries', JSON.stringify('entries'));
      }
 
+     
+    
      
 
      // array to story new entry
