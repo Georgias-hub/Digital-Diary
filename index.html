@@ -67,15 +67,19 @@
 <script>
 
 
-JSON.parse(localStorage.getItem('entries'));
 
-     function displayEntries() {
-        
-          entries.forEach(slice(0, 5));
+
+     function recieveData() {
+     let myEntries = JSON.parse(localStorage.getItem('entries'));
+          myEntries.slice(0, 5);
           document.getElementByClass("box").innerHTML = entryItem;
           //const box = document.createElement(".container div");
           }
 
+          for(let i = 0; i < myEntries.length; i++)  {
+               const entry = myEntries[i];
+               console.log(entry.title);
+          };
     
 
 

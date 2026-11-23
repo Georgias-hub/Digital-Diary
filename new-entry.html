@@ -30,11 +30,11 @@
                </div>
           </div>
 
-          <form class="save">
+          <form class="formForEntries">
 
 
                <div class="title">
-                    <time datetime="2023-10-01">WEDNESDAY, OCTOBER 1, 2023</time>
+                    <time id="date" datetime="2023-10-01">WEDNESDAY, OCTOBER 1, 2023</time>
                     <input type="text" name="title" id="title" placeholder="Untitled Reflection">
                </div>
 
@@ -91,35 +91,80 @@
 <script>
 
 //Array
-     let entries = [];
+     let myEntries = [];
 
-     //Object 
-      const newEntry = {
-     date: "",
-     title: "",
-      tags: "",
-      content: ""};
-
-
-     let form = document.querySelector('.save form');
+     let form = document.querySelector('form');
 
      let saveButton = document.querySelector('.savebtn');
-     saveButton.addEventListener('click', () => { savedEntry();
-     displayEntries(); });
+     saveButton.addEventListener('click', saveEntry());
 
-     let title = document.querySelector('#title');
-    let content = document.querySelector('#content');
 
-     function savedEntry() {
-          console.log(title.value);
-          console.log(content.value);
-          const newEntry = {};
-          entries.push(newEntry);
-          localStorage.setItem('entries', JSON.stringify('entries'));
-     }
+    let formTitle = document.getElementById('title');
+    let formContent = document.getElementById('content');
+    let formDate = document.getElementById('date');
+    let formTags = document.getElementById('tag-button');
 
-     
+//entry object 
+     const newEntry = {
+  date: "",
+  title: "title",
+  tags: "",
+  content: "content"}
+
+  //getInfo function
+     function getInfo() {
+          console.log(formDate.value);
+          console.log(formTitle.value);
+          console.log(formTags.value);
+          console.log(content.value); }
+
+
+    //amendData function
+     function pushInfo () {
+           myEntries.push(newEntry);
+           }
+
+     //saveData function
+ function saveInfo() {
+localStorage.setItem('entries', JSON.stringify('myEntries'));
+ }
+
+ function saveEntry() {
+ getInfo();
+ pushInfo();
+ saveInfo();
+ }
+
+     //getData
+//amendData
+//saveData
+//submitEntry
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     
+     
+     //function savedEntry() {
+      //    console.log(title.value);
+      //    console.log(content.value);
+      //    const newEntry = {};
+      //    entries.push(newEntry);
+      //    localStorage.setItem('entries', JSON.stringify('entries'));
+    // }
      
 
      // array to story new entry
