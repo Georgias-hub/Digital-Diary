@@ -119,10 +119,11 @@
      entry.content = formContent.value;
      console.log(entry.title);
      console.log(entry.content);
-localStorage.setItem('content', ('entry.content'));
+    // formContent.textContent = entry.content;
+
     }
 
-
+localStorage.setItem('title', ('entry.title'));
        
   
     //amendData function
@@ -133,6 +134,7 @@ localStorage.setItem('content', ('entry.content'));
      //saveData function
  function saveInfo() {
 localStorage.setItem('entries', JSON.stringify('myEntries'));
+localStorage.setItem('content', JSON.stringify('formContent'));
 
 
 
