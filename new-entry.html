@@ -95,8 +95,9 @@
 
      let form = document.querySelector('form');
 
-     let saveButton = document.querySelector('.savebtn');
-     saveButton.addEventListener('click', saveEntry());
+   let saveButton = document.querySelector('.savebtn');
+   
+     
 
 
     let formTitle = document.getElementById('title');
@@ -104,29 +105,37 @@
     let formDate = document.getElementById('date');
     let formTags = document.getElementById('tag-button');
 
-//entry object 
-     const newEntry = {
+     //entry object 
+  let entry = {
   date: "",
-  title: "title",
+  title: "",
   tags: "",
-  content: "content"}
+  content: ""};
 
-  //getInfo function
-     function getInfo() {
-          console.log(formDate.value);
-          console.log(formTitle.value);
-          console.log(formTags.value);
-          console.log(content.value); }
+  function getInfo() {
+     entry.date = formDate.value;
+     entry.title = formTitle.value;
+     entry.tags = formTags.value;
+     entry.content = formContent.value;
+     console.log(entry.title);
+     console.log(entry.content);
+localStorage.setItem('content', ('entry.content'));
+    }
 
 
+       
+  
     //amendData function
      function pushInfo () {
-           myEntries.push(newEntry);
+           myEntries.push(entry);
            }
 
      //saveData function
  function saveInfo() {
 localStorage.setItem('entries', JSON.stringify('myEntries'));
+
+
+
  }
 
  function saveEntry() {
@@ -135,50 +144,8 @@ localStorage.setItem('entries', JSON.stringify('myEntries'));
  saveInfo();
  }
 
-     //getData
-//amendData
-//saveData
-//submitEntry
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-     
-     //function savedEntry() {
-      //    console.log(title.value);
-      //    console.log(content.value);
-      //    const newEntry = {};
-      //    entries.push(newEntry);
-      //    localStorage.setItem('entries', JSON.stringify('entries'));
-    // }
-     
-
-     // array to story new entry
-     // object to store title, content, date, and tags
-     //function to push new entry to entries array
-
-
-
-
-
-
-
-
-
+  
+saveButton.addEventListener('click', saveEntry);
 
 
 </script>
