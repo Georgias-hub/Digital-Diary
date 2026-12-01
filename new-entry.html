@@ -91,7 +91,7 @@
 <script>
 
 //Array
-     let myEntries = [];
+     let myEntries = JSON.parse(localStorage.getItem('entries')) || [];
 
      let form = document.querySelector('form');
 
@@ -106,35 +106,36 @@
     let formTags = document.getElementById('tag-button');
 
      //entry object 
-  let entry = {
+  
+
+  function getInfo() {
+     let entry = {
   date: "",
   title: "",
   tags: "",
   content: ""};
 
-  function getInfo() {
      entry.date = formDate.value;
      entry.title = formTitle.value;
      entry.tags = formTags.value;
      entry.content = formContent.value;
-     console.log(entry.title);
-     console.log(entry.content);
-    // formContent.textContent = entry.content;
-localStorage.setItem('title', ('entry.title'));
+     
+//localStorage.setItem('title', (entry.title));
+myEntries.unshift(entry);
+console.log(entry);
+console.log(myEntries);
     }
 
 
        
   
     //amendData function
-     function pushInfo () {
-           myEntries.push(entry);
-           }
+    
 
      //saveData function
  function saveInfo() {
-localStorage.setItem('entries', JSON.stringify('myEntries'));
-localStorage.setItem('content', JSON.stringify('formContent'));
+localStorage.setItem('entries', JSON.stringify(myEntries));
+//localStorage.setItem('content', JSON.stringify(formContent.value));
 
 
 
@@ -142,7 +143,6 @@ localStorage.setItem('content', JSON.stringify('formContent'));
 
  function saveEntry() {
  getInfo();
- pushInfo();
  saveInfo();
  }
 

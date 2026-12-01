@@ -70,20 +70,20 @@
     //function recieveData() {
     
 
-     const myEntries = JSON.parse(localStorage.getItem('entries'));
-      const entryContent = JSON.parse(localStorage.getItem('content'));
-      const entryTitle = localStorage.getItem('title');
+     const myEntries = JSON.parse(localStorage.getItem('entries')).slice(0,5);
+      //const entryContent = localStorage.getItem('content');
+     // const entryTitle = localStorage.getItem('title');
         
 
           for(let i = 0; i < myEntries.length; i++)  {
-               const entry = myEntries.slice(0,5)[i];
+             const entry = myEntries[i];  
 
                const div = document.createElement('div');
                const heading = document.createElement('h2');
                const para = document.createElement('p');
 
                
-               heading.textContent = entryTitle;
+               heading.textContent = entry.title;
                para.textContent = entry.content;
 
                div.appendChild(heading);
