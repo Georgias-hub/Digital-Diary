@@ -1,46 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
      <meta charset="UTF-8">
      <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <title>All entries page</title>
      <link rel="stylesheet" href="style3.css">
+     <script src="https://kit.fontawesome.com/5de0d7c19a.js" crossorigin="anonymous"></script>
 </head>
+
 <body>
-      <header>
-          <h5>My ITOL Vault</h5>
+     <header>
+          <h5>The Digital Vellum</h5>
+
+          <ul>
+               <li>Journal</li>
+               <li id="vault-link">Vault</li>
+               <li>Collections</li>
+               <li>Settings</li>
+          </ul>
 
           <nav>
-         <a href="new-entry.html"><button>New Entry</button></a>
-         <a href="vault.html"><i class="fa-solid fa-circle-user" style="color: rgb(0, 0, 0);"></i></a>  
-</nav>
+               <a href="new-entry.html"><button>New Entry</button></a>
+               <a href="index.html"><i class="fa-solid fa-circle-user"
+                         style="color: rgb(0, 0, 0); font-size: 20px;"></i></a>
+          </nav>
+
+
      </header>
 
      <main>
 
-           <section class="section">
-          <div class="title">
-               <h1>My Vault</h1>
-               <p>A santuary of your thoughts. Captured in quiet moments between the noise of the world.</p>
-          </div>
+          <section class="section">
+               <div class="title">
+                    <h1>My Vault</h1>
+                    <p>A santuary for the whispers of the past, preserved in ink and digital shadow. Every word a
+                         cornerstone of who you were, and who you are becoming.</p>
+               </div>
 
-          <div class="entryrows">
-               <div>
+               <div id="entryrows">
 
                </div>
-          </div>
 
           </section>
      </main>
-     
-       <footer>
+
+     <footer>
           <p>2026 My ITOL Vault. Designed for reflection.</p>
           <nav>
                <a href="#">Privacy</a>
                <a href="#">Terms</a>
                <a href="#">Archive</a>
           </nav>
+         
      </footer>
 
 </body>
+<script>
+     const myEntries = JSON.parse(localStorage.getItem('entries'));
+     //const entryContent = localStorage.getItem('content');
+     // const entryTitle = localStorage.getItem('title');
+
+
+     for (let i = 0; i < myEntries.length; i++) {
+          const entry = myEntries[i];
+
+          const div = document.createElement('div');
+          const date = document.createElement('h6');
+          const heading = document.createElement('h2');
+          const para = document.createElement('p');
+          
+
+          date.textContent = entry.date;
+          heading.textContent = entry.title;
+          para.textContent = entry.content;
+     
+
+          div.appendChild(date);
+          div.appendChild(heading);
+          div.appendChild(para);
+        
+
+          const container = document.getElementById('entryrows');
+          container.appendChild(div);
+     };
+
+     //localStorage.removeItem("") clear data 
+
+
+</script>
+
 </html>

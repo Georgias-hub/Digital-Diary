@@ -1,41 +1,264 @@
 /* Vault Styles */
 
+* {
+  margin: 0;
+  padding: 0;
+}
 
 
-body {background-color: rgb(227, 226, 233);
-height:auto;
-width: auto;
-margin: 0px;
-padding: 0px;
-border: solid 2px orange;}
+
+body {background-color: rgb(81, 61, 192);
+     display: flex;
+     flex-direction: column;
+     min-height: 100dvh;
+     height: 100%;
+     min-width: 100vw;
+width: 100%;
+/*margin: 0px;
+/*padding: 0px;
+height: 1090px;
+/*min-height: 100vh;*/
+font-family: sans-serif, Arial;}
 
 header {border: 0px solid purple;
 display: flex;
-justify-content: space-between;
+justify-content: space-evenly;
 align-items: center;
-padding: 10px;
-background-color: rgb(218, 217, 235)}
+padding-left: 1px;
+padding-right: 1px;
+height: 65px;
+background-color:rgb(227, 231, 240);
+margin: 0px;
+width: auto;}
 
-main {height: 1000px;
+
+@media screen and (min-width: 400px) {
+  header {
+    
+padding-left: 32px;
+padding-right: 32px;
+justify-content: space-between;
+     }}
+
+#vault-link {color: black;
+text-decoration: underline;
+text-underline-offset: 8px;
+text-decoration-thickness: 2px;
+padding-bottom: 4px;}
+
+ul {display: flex;
+     flex-direction: row;
+justify-content: space-between;
+font-size: 10px;
+     align-items: center;
+     gap: 8px;
+list-style: none;
+color: rgb(119, 120, 123);
+font-weight: 600;
+padding-left: 0px;
+border: 0px solid red;
+}
+
+@media screen and (min-width: 400px) {
+  ul {
+    
+padding-left: 32px;
+padding-right: 32px;
+ gap: 26px;
+     }}
+
+
+nav {display: flex;
+     flex-direction: column;
+     align-items: end;
+     gap: 8px;
+font-weight: bold;
+border: 0px solid red;}
+
+
+@media screen and (min-width: 400px) {
+  nav {
+     flex-direction: row;
+     justify-content: space-between;
+     align-items: center;
+    gap: 20px;
+     }}
+
+
+h5 {/*font-size: 20px;*/
+font-weight: bold;
+font-size: clamp(10px, 20px);
+width: 20%;
+border: 0px solid red;}
+
+button {
+     border-radius: 5px;
+width: 70px;
+padding: 4px;
+background-color: black;
+color: white;
+font-weight: 600;
+font-family: sans-serif;
+font-size: 10px;
+border: none;}
+
+
+
+@media screen and (min-width: 400px) {
+  button {
+    
+     width: 120px;
+     padding: 10px;
+     font-size: 14px;
+     }}
+
+main {
+/*min-height: 900px;*/
+display: flex;
+  flex-direction: column; 
+padding-top: 80px;
+padding-bottom: 80px;
+align-items: center;
+border: 0px solid purple;
+  width: 100%;
+background-color: rgb(227, 226, 233);
 width: 100%;
-padding: 30px;}
+}
+
+
+
+.title {display: flex;
+     flex-direction: column;
+     text-align: center;
+     margin-bottom: 0px;
+     width: 80%;
+     border: 0px solid purple;
+     height: auto;
+     padding-left: 22px;
+     gap: 18px;}
+
+     @media screen and (min-width: 400px) {
+  .title { width: 52%;
+     text-align: left;
+     }}
+
+     h1 {font-size: 45px;
+margin: 0px;
+font-weight: 700;
+font-family: sans-serif, Tahoma;
+border: 0px solid red;}
+
+.title p {color: rgb(119, 120, 123);
+font-weight: 500;
+margin: 0px;
+letter-spacing: 0.5px;
+font-size: 17px;
+border: 0px solid red;
+line-height: 22px;
+font-family: sans-serif, Tahoma;}
 
 section {display: flex;
      flex-direction: column;
-     width:70%;
+     width: 80%;
+     height: 980px;
+     padding: 4px;
 justify-self: center;
-border: 0px solid purple;
-gap: 20px;}
+border: 0px solid rgb(48, 145, 66);
+gap: 60px;}
 
-.entryrows {width: 100%;
-     height: 180px;
+
+@media screen and (min-width: 400px) {
+  section {
+     height: 984px;
+    
+     width: 75%;
+    padding: 8px;
+     }}
+
+#entryrows div {display: flex;
+     flex-direction: column;
+     justify-content: center;
+     height: 160px;
+     background-color: rgb(240, 242, 247);
+     border-radius: 11px;
+     padding: 28px;
+     box-shadow: 6px 4px 10px 3px rgba(198, 196, 196, 0.2);
+     gap: 12px;
+     width: 90%;
+}
+
+#entryrows {
 display: flex;
 flex-direction: column;
-background-color: white;}
+align-items: center;
+border: 0px solid purple;
+gap: 20px;
+overflow: auto;
+height: 100%;
+
+}
+
+#entryrows::-webkit-scrollbar {
+  display: none;
+}
+
+
+#entryrows div h2 {font-size: 25px;
+border: 0px solid red;
+padding: 0px;
+margin: 0px;
+width: 70%;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+height: 34px;}
+
+#entryrows div h6 {height:20px;
+border: 0px solid pink;
+padding: 0px;
+margin: 0px;
+font-size: 12px;
+font-family: sans-serif, Tahoma;
+font-weight: bold;
+letter-spacing: 1px;
+text-transform: uppercase;
+color: rgb(119, 120, 123);}
+
+#entryrows div p {color: rgb(109, 110, 113);
+font-weight: 500;
+height: 45px;
+border: 0px solid rgb(179, 162, 38);
+overflow: hidden;
+text-overflow: ellipsis;
+display: -webkit-box;
+max-width: 100%;
+-webkit-line-clamp: 2;
+line-clamp: 2;
+-webkit-box-orient: vertical;
+line-height: 22px;
+width: 90%;
+margin: 0px;
+
+}
+
+ 
+
+
+a {text-decoration: none;}
 
 footer {border: 0px solid purple;
      display: flex;
      justify-content: space-between;
      align-items: center;
-     padding: 10px;
-background-color: rgb(218, 217, 235);}
+     padding: 20px;
+background-color: rgb(227, 231, 240);
+color: rgb(179, 180, 187);
+font-family: sans-serif, Arial;
+font-size: 13px;
+font-weight: 600;
+padding-left: 38px;
+padding-right: 38px; 
+margin: 0px;
+width: auto;}
+
+footer a {color: rgb(179, 180, 187);}

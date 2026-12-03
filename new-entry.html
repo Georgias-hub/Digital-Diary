@@ -34,7 +34,7 @@
 
 
                <div class="title">
-                    <time id="date" datetime="2023-10-01">WEDNESDAY, OCTOBER 1, 2023</time>
+                    <p id="today" name="date" value="today"></p>
                     <input type="text" name="title" id="title" placeholder="Untitled Reflection">
                </div>
 
@@ -97,13 +97,19 @@
 
    let saveButton = document.querySelector('.savebtn');
    
-     
+       let date = new Date();
+date.setHours(0,0,0,0);
+date.getDay("");
+//let text = date.toString();
+let dateWithoutTime = date.toDateString();
 
 
     let formTitle = document.getElementById('title');
     let formContent = document.getElementById('content');
-    let formDate = document.getElementById('date');
+    let formDate = document.getElementById('today').innerHTML = dateWithoutTime;
     let formTags = document.getElementById('tag-button');
+  
+//document.getElementById("today").innerHTML = dateWithoutTime;
 
      //entry object 
   
@@ -115,7 +121,7 @@
   tags: "",
   content: ""};
 
-     entry.date = formDate.value;
+     entry.date = formDate;
      entry.title = formTitle.value;
      entry.tags = formTags.value;
      entry.content = formContent.value;
@@ -147,6 +153,16 @@ localStorage.setItem('entries', JSON.stringify(myEntries));
  }
 
   
+
+
+//let today = new Date().toISOString().substr(0, 10);
+//document.querySelector("#today").value = today;
+
+// or...
+
+//document.querySelector("#today").valueAsDate = new Date();
+
+
 saveButton.addEventListener('click', saveEntry);
 
 
