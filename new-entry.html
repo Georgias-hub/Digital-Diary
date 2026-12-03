@@ -46,12 +46,6 @@
 
           <div class="rightside"></div>
 
-          <!-- 
-          <Input type ="date" name="date" id="date" value="2023-10-01" readonly>
-               <input type="text" name="title" id="title" placeholder="Untitled Reflection">
-               <textarea name="content" id="content" placeholder="Begin your reflection..."></textarea> 
-
--->
 
 
      </main>
@@ -100,7 +94,6 @@
        let date = new Date();
 date.setHours(0,0,0,0);
 date.getDay("");
-//let text = date.toString();
 let dateWithoutTime = date.toDateString();
 
 
@@ -109,7 +102,6 @@ let dateWithoutTime = date.toDateString();
     let formDate = document.getElementById('today').innerHTML = dateWithoutTime;
     let formTags = document.getElementById('tag-button');
   
-//document.getElementById("today").innerHTML = dateWithoutTime;
 
      //entry object 
   
@@ -126,22 +118,17 @@ let dateWithoutTime = date.toDateString();
      entry.tags = formTags.value;
      entry.content = formContent.value;
      
-//localStorage.setItem('title', (entry.title));
 myEntries.unshift(entry);
 console.log(entry);
 console.log(myEntries);
     }
 
-
-       
-  
-    //amendData function
     
 
      //saveData function
  function saveInfo() {
 localStorage.setItem('entries', JSON.stringify(myEntries));
-//localStorage.setItem('content', JSON.stringify(formContent.value));
+
 
 
 
@@ -152,15 +139,6 @@ localStorage.setItem('entries', JSON.stringify(myEntries));
  saveInfo();
  }
 
-  
-
-
-//let today = new Date().toISOString().substr(0, 10);
-//document.querySelector("#today").value = today;
-
-// or...
-
-//document.querySelector("#today").valueAsDate = new Date();
 
 
 saveButton.addEventListener('click', saveEntry);
