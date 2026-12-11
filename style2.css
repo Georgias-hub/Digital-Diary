@@ -1,31 +1,53 @@
 /* New Entry Styles */
 
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {min-height:100%;
+}
+
 body {background-color: rgb(227, 226, 233);
 width: 100%;
 display: flex;
   flex-direction: column;
   min-height: 100vh;
   margin: 0;
+  font-family: sans-serif, Arial;
 }
 
-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding-left: 32px;
-padding-right: 32px;
-background-color: rgb(227, 231, 240);
-font-family: sans-serif, Arial;
-height: 65px;}
+header, footer {display: flex;
+     flex-direction: row;
+     justify-content: space-between;
+     padding:16px;
+     background-color:rgb(227, 231, 240);
+     margin: 0px;
+     width: auto;
+     align-items: center;
+}
+
+@media screen and (min-width: 700px) {
+header, footer{padding:18px;}}
+
 
 h5 {font-size: 20px;
-font-weight: bold;}
+font-weight: bold;
+width: 120px;}
 
-nav {display: flex;
+@media screen and (min-width: 700px) {
+h5 {width:180px;}}
+
+.headNav {display: flex;
      justify-content: space-between;
      align-items: center;
-     gap: 20px;
-font-weight: bold;}
+     gap: 16px;
+font-weight: bold;
+font-size: 13px;}
+
+
+@media screen and (min-width: 500px) { .headNav {font-size: 16px;
+gap: 24px; }}
 
 nav a {
 color: rgb(119, 120, 123);}
@@ -33,49 +55,111 @@ color: rgb(119, 120, 123);}
 a {
 text-decoration: none;}
 
+#new-entry {color: black;
+text-decoration: underline;
+text-underline-offset: 6px;
+text-decoration-thickness: 2px ;}
+
 main {
 width: 100%;
 padding: 0px;
 display: flex;
-  flex-direction: row; 
+  flex-direction: column; 
   height: 100vh;}
 
+@media screen and (min-width: 800px) { main {flex-direction: row; }}
 
-
-.leftside {width: 20%;
-border: 0px solid red;
-height: 100%;
+.leftside {width: 100%;
+height: 30%;
 background-color: rgb(227, 226, 233);
 display: flex;
   padding: 0px;
-justify-content: end;
  color: rgb(199, 200, 206);
-font-family: sans-serif, Arial;}
+font-family: sans-serif, Arial;
+order:3;}
+
+@media screen and (min-width: 800px) {
+.leftside {height: 90%;
+width: 20%;
+order: 1;}}
 
   .leftside div  {display: flex;
      flex-direction: column;
-     width: 80%;
-     justify-self: end;
-     align-self: center;
-height: auto;
-align-items: end;}
+     width: 90%;
+     text-align: start;
+height: 50%;
+align-self: center;
+gap: 10px;
+font-size: 14px;
+margin: auto;
+     padding-left: 0px;
+    align-self: center;}
+
+@media screen and (min-width: 600px) { .leftside div {height: 100px;
+padding: 0px;
+padding-top: 0px;
+width: 80%;
+justify-self: center;
+margin: auto;
+height:100px;}}
+
+@media screen and (min-width: 800px) { .leftside div {height: 100px;
+padding: 28px;
+padding-top: 0px;
+width: auto;
+text-align: end;
+justify-self: center;
+margin: auto;
+height:100px;}}
+
+.leftside p {font-style: italic;
+line-height: 20px;
+font-size: 13px;
+width: 280px;
+padding-left: 15px;}
+
+@media screen and (min-width: 800px) { .leftside p {width:auto;}}
 
 
+.leftside h6 {letter-spacing: 1px;
+padding-left: 15px;}
 
-.rightside {width: 20%;
-  border: 0px solid red;
-height: 100%;
-background-color: rgb(227, 222, 229);}
+.rightside {width: 100%;
+height: 12%;
+background-color: rgb(227, 222, 229);
+order: 1;}
+
+@media screen and (min-width: 800px) {
+.rightside {height: 100%;
+width: 25%;
+margin: 0px;
+padding: 0px;
+order:3;}}
 
 form {display: flex;
      flex-direction: column;
-     gap: 30px;
+     gap: 20px;
+     width: 90%;
+     height: 100%;
+     padding: 22px;
+    align-self: center;
+     order: 2;
+}
+
+@media screen and (min-width: 600px) { form {gap: 30px;
+     width: 80%;
+     height: 100%;
+ margin: auto;
+ 
+padding:22px;}}
+
+@media screen and (min-width: 800px) { form {gap: 30px;
      border: 0px pink solid;
      width: 60%;
      height: 85%;
-     margin: auto;
-     padding-left: 0px;
-}
+ margin: auto;
+ padding-left: 0px;}}
+
 
 .title {display: flex;
      flex-direction: column;
@@ -83,21 +167,27 @@ form {display: flex;
 width: auto;
 height: 18%;
 border-left: 3px solid black;
-gap: 20px;
-padding-left: 20px;}
+gap: 8px;
+padding-left: 20px;
+padding-right: 20px;}
 
-/* background-color: rgb(240, 242, 247); */
+@media screen and (min-width: 800px) { .title {gap: 20px;}}
 
-input {border: 0px solid red;
+
+input {
 background-color: rgb(227, 226, 233);
 font-size: 45px;
 font-weight: bold;
 color:black;
-outline: none;}
+outline: none;
+border: 0px;}
 
 input::placeholder {color: rgb(199, 200, 206);
-    
+    font-size: 32px;
 }
+
+
+@media screen and (min-width: 800px) { input::placeholder {font-size: 50px;}}
 
 #today {font-size: 13px;
 color: rgb(148, 151, 157);
@@ -120,7 +210,7 @@ justify-content: space-evenly;
 align-content: center;
 }
 
-textarea {border: 0px solid red;
+textarea {
 background-color: rgb(227, 226, 233);
 padding-left: 20px;
 padding-top: 20px;
@@ -138,65 +228,118 @@ resize: none;
 padding-right: 20px;
 }
 
-/* Greys
-rgb(186, 187, 193); 
-rgb(167, 168, 173);
-rgb(161, 161, 161);*/
-
 textarea::placeholder {color: rgb(199, 200, 206);
 font-weight: 600;}
 
 .button-container {display: flex;
-     justify-content: space-around;
-   margin-bottom: 80px;
+     justify-content: space-between;
+   margin-bottom: 40px;
      padding: 30px;
-border: 0px solid red;
 gap: 0px;
-margin-left: 90px;}
+margin-left: 0px;}
 
-.button-container .links {border: 0px solid blue;
-width: 25%;
+@media screen and (min-width: 500px) {.button-container {justify-content: space-between;
+margin: auto;
+width: 72%;}}
+
+@media screen and (min-width: 800px) {
+.button-container {margin-left: 90px;
+ justify-content: space-around;
+margin-bottom: 80px;}}
+
+
+@media screen and (min-width: 1000px) {
+.button-container {margin-left: 90px;
+ justify-content: space-around;
+margin-bottom: 80px;
+width: 85%;}}
+
+.button-container .links {
+/*width: 45%;*/
 display: flex;
-align-content: center;
-justify-content: space-evenly;
+flex-direction: column;
+align-content: start;
+justify-content: space-between;
 color: rgb(119, 120, 123); }
 
-.savebtn {
-     border-radius: 5px;
-width: 140px;
-padding: 12px;
+@media screen and (min-width: 800px) {
+.button-container .links {width: 235px;
+flex-direction: row;
+align-content: center;
+align-items: center;}}
+
+ .links2 {display: flex;
+flex-direction: column;
+gap: 20px;}
+
+@media screen and (min-width: 800px) {.links2 {flex-direction: row;
+     width: 235px;
+     justify-content: space-between;
+align-items: center;
+gap: 0px;}}
+
+
+.savebtn {border-radius: 5px;
 background-color: black;
 color: white;
 font-weight: 600;
 font-family: sans-serif;
+border: none;
+padding:10px;
+width: 105px;}
+
+
+@media screen and (min-width: 900px) {.savebtn {
+width: 140px;
+padding: 12px;
 font-size: 14px;
-border: none;}
+}}
 
 .iconlink {width: auto;
-border: 0px solid red;
 color: rgb(119, 120, 123);}
 
 .iconlink a {color: rgb(119, 120, 123);}
 
 .links {display: flex;
-     align-items: center;
-font-weight: 600;
+   font-weight: 600;
 font-family: sans-serif;
-font-size: 14px;}
+font-size: 14px;
+gap: 8px;  }
 
-#discard {color: black;}
+@media screen and (min-width: 800px) {
+.links {
+     align-items: center;}}
 
-footer {border: 0px solid purple;
-     display: flex;
-     justify-content: space-between;
-     align-items: center;
-     padding: 20px;
-background-color: rgb(227, 231, 240);
+#discard {color: black;
+font-weight:bold ;}
+
+footer {
+align-items: center;
 color: rgb(179, 180, 187);
 font-family: sans-serif, Arial;
 font-size: 13px;
 font-weight: 600;
-padding-left: 38px;
-padding-right: 38px;}
+margin:0px;
+}
+
+
+@media screen and (min-width: 900px) {footer {padding-top:32px;
+padding-bottom: 32px;}}
+
+
+footer p {width:40%;
+height: 100%;
+margin: 0px;}
+
+footer nav {display:flex;
+     justify-content: end;
+     text-align: right;
+     gap: 12px;
+     width: 45%;
+height: 100%;
+margin: 0px;}
+
+@media screen and (min-width: 900px) { footer nav {gap:30px;}}
 
 footer a {color: rgb(179, 180, 187);}
+
