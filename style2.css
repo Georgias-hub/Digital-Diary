@@ -5,9 +5,6 @@
   padding: 0;
 }
 
-html {min-height:100%;
-}
-
 body {background-color: rgb(227, 226, 233);
 width: 100%;
 display: flex;
@@ -20,9 +17,8 @@ display: flex;
 header, footer {display: flex;
      flex-direction: row;
      justify-content: space-between;
-     padding:16px;
+     padding:10px;
      background-color:rgb(227, 231, 240);
-     margin: 0px;
      width: auto;
      align-items: center;
 }
@@ -43,7 +39,8 @@ h5 {width:180px;}}
      align-items: center;
      gap: 16px;
 font-weight: bold;
-font-size: 13px;}
+font-size: 13px;
+height: 32px;}
 
 
 @media screen and (min-width: 500px) { .headNav {font-size: 16px;
@@ -57,8 +54,15 @@ text-decoration: none;}
 
 #new-entry {color: black;
 text-decoration: underline;
-text-underline-offset: 6px;
-text-decoration-thickness: 2px ;}
+text-underline-offset: 7px;
+text-decoration-thickness: 2px;
+height: 26px;}
+
+@media screen and (min-width: 700px) { #new-entry {color: black;
+text-decoration: underline;
+text-underline-offset: 9px;
+text-decoration-thickness: 2px;
+height: 28px;}}
 
 main {
 width: 100%;
@@ -154,7 +158,6 @@ form {display: flex;
 padding:22px;}}
 
 @media screen and (min-width: 800px) { form {gap: 30px;
-     border: 0px pink solid;
      width: 60%;
      height: 85%;
  margin: auto;
@@ -238,9 +241,10 @@ font-weight: 600;}
 gap: 0px;
 margin-left: 0px;}
 
-@media screen and (min-width: 500px) {.button-container {justify-content: space-between;
+@media screen and (min-width: 500px) {.button-container {
 margin: auto;
-width: 72%;}}
+width: 72%;
+padding: 38px;}}
 
 @media screen and (min-width: 800px) {
 .button-container {margin-left: 90px;
@@ -255,7 +259,6 @@ margin-bottom: 80px;
 width: 85%;}}
 
 .button-container .links {
-/*width: 45%;*/
 display: flex;
 flex-direction: column;
 align-content: start;
@@ -321,7 +324,6 @@ font-size: 13px;
 font-weight: 600;
 margin:0px;
 }
-
 
 @media screen and (min-width: 900px) {footer {padding-top:32px;
 padding-bottom: 32px;}}

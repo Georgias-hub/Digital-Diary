@@ -1,7 +1,5 @@
 /* Index Styles */
 
-
-
 * {
   margin: 0;
   padding: 0;
@@ -12,8 +10,6 @@ body {background-color: rgb(227, 226, 233);
      display: flex;
      flex-direction: column;
 width: 100%;
-margin: 0px;
-padding: 0px;
 min-height: 100vh;
 font-family: sans-serif, Arial;}
 
@@ -23,7 +19,6 @@ header, footer {display: flex;
      justify-content: space-between;
      padding:10px;
      background-color:rgb(227, 231, 240);
-     margin: 0px;
      width: auto;
      align-items: center;
 }
@@ -35,8 +30,6 @@ header, footer {padding:18px;}}
 h5 {font-size: 20px;
 font-weight: bold;
 width: 120px;}
-
-
 
 
 @media screen and (min-width: 700px) {
@@ -52,23 +45,6 @@ font-size: 13px;}
 
 @media screen and (min-width: 500px) { .headNav {font-size: 16px;
 gap: 24px; }}
-
-#archive {
-font-size: 13px;
-align-self: center;}
-
-@media screen and (min-width: 500px) { #archive {order:1;
-font-size: 16px;
-align-self: center;}}
-
-
-@media screen and (min-width: 500px) { #NeBtn {order:2;}}
-
-#icon{
-align-self: end;}
-
-@media screen and (min-width: 500px) { #icon {order:3;
-align-self: center;}}
 
 nav a {
 color: rgb(119, 120, 123);}
@@ -120,7 +96,7 @@ section .title {display: flex;
      width: 95%;
      height: auto;
      gap: 18px;
-padding-bottom: 32px;}
+padding-bottom: 50px;}
 
 @media screen and (min-width: 800px) {section .title {align-self: start;
      text-align: left;}}
@@ -134,15 +110,17 @@ margin-top: 0px;}
 @media screen and (min-width: 500px) {.title h1 {font-size: 45px;}}
 
 .title p {font-weight: 600;
-color: rgb(101, 102, 105);
+color: rgb(119, 120, 123);
 margin: 0px;
 max-width: 95%;
 align-self: center;
+line-height: 25px;
 }
 
 
 @media screen and (min-width: 800px) {.title p {max-width: 55%;
 align-self: start;}}
+
 
 #container {display: grid;
 grid-template-areas: "box1 box1"
@@ -156,21 +134,11 @@ grid-template-areas: "box1 box1"
 
 @media screen and (min-width: 700px) {
  #container {display: grid;
-grid-template-areas: "box1 box1 box2"
-                    "box3 box4 box4"
-                    "box5 box5 box5";
+grid-template-areas: "box1 box1 box1 box2 box2"
+                    "box3 box3 box4 box4 box4"
+                    "box5 box5 box5 box5 box5";
                     gap: 20px;
-                    height: auto;
-}}
-
-
-@media screen and (min-width: 1000px) {
- #container {display: grid;
-grid-template-areas: "box1 box1 box2"
-                    "box3 box4 box4"
-                    "box5 box5 box5";
-                    gap: 20px;
-                    height: auto;
+                   grid-template-columns: repeat(5, 1fr);
 }}
 
 
@@ -178,35 +146,24 @@ grid-template-areas: "box1 box1 box2"
      flex-direction: column;
      gap: 22px;
      padding: 32px;
-height: auto;
-width: auto;
-overflow: hidden;
-max-height: 200px;
 overflow: hidden;
 border-radius: 7px;
 }
 
 @media screen and (min-width: 900px) 
 {#container div {padding: 32px;
-height: auto;
-width: auto;
+padding: 30px;
 overflow: hidden;
-max-height: 300px;
-overflow: hidden;
-border-radius: 7px;
-}}
-
+border-radius: 7px;}}
 
 #container div:nth-child(1) {grid-area: box1;
 height: 300px;
 background-color: rgb(240, 242, 247);
-}
+ box-shadow: 6px 4px 10px 3px rgba(198, 196, 196, 0.2);}
 
 
 @media screen and (min-width: 900px) {#container div:nth-child(1) {grid-area: box1;
-height: 300px;
 background-color: rgb(240, 242, 247);
-max-width: 650px;
 }}
 
 #container div:nth-child(2) {grid-area: box2;
@@ -217,13 +174,23 @@ font-size:smaller;}
 height: 200px;
 background-color: rgb(240, 242, 247);}
 
+@media screen and (min-width: 700px) {#container div:nth-child(3) {grid-area: box3;
+background-color: rgb(220, 218, 230);
+font-size: smaller;}}
+
 #container div:nth-child(4) {grid-area: box4;
-    
-background-color: rgb(220, 218, 230);}
+background-color:rgb(220, 218, 230);
+ box-shadow: 6px 4px 10px 3px rgba(198, 196, 196, 0.2);
+}
+
+@media screen and (min-width: 700px) {#container div:nth-child(4) {grid-area: box4;
+background-color:rgb(240, 242, 247);
+}}
 
 #container div:nth-child(5) {grid-area: box5;
 height: 200px;
-background-color: rgb(240, 242, 247);}
+background-color: rgb(240, 242, 247);
+ box-shadow: 6px 4px 10px 3px rgba(198, 196, 196, 0.2);}
 
 
 #container div h2 {overflow: hidden;
@@ -233,8 +200,7 @@ max-width:88%;
 -webkit-line-clamp: 2;
 line-clamp: 2;
 -webkit-box-orient: vertical;
-line-height: 28px;
-height: auto;}
+line-height: 28px;}
 
 #container div p {overflow: hidden;
      text-overflow: ellipsis;
@@ -243,11 +209,11 @@ max-width: 100%;
 -webkit-line-clamp: 4;
 line-clamp: 4;
 -webkit-box-orient: vertical;
-line-height: 24px;
+line-height: 22px;
 } 
 
 #container div h6 {color: rgb(119, 121, 124);
-     font-size: 11px;
+     font-size: 12px;
 max-width: 100%;
 } 
 

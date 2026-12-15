@@ -104,8 +104,6 @@ let dateWithoutTime = date.toDateString();
   
 
      //entry object 
-  
-
   function getInfo() {
      let entry = {
   date: "",
@@ -127,18 +125,12 @@ console.log(myEntries);
 
      //saveData function
  function saveInfo() {
-localStorage.setItem('entries', JSON.stringify(myEntries));
-
-
-
-
- }
+localStorage.setItem('entries', JSON.stringify(myEntries));}
 
  function saveEntry() {
  getInfo();
  saveInfo();
  }
-
 
 
 saveButton.addEventListener('click', saveEntry);
