@@ -40,7 +40,7 @@
                          style="color: rgb(207, 205, 216); font-size: 36px; padding: 0px"></i></p>
                          <h4>Feeling Inspired?</h2>
                          <p id="boxP">Your Vellum is waiting for its next entry.</p>
-                         <p id="boxA">Start writing now.</p>
+                         <a href="new-entry.html" id="boxA">Start writing now.</a>
                     </div> 
           </section>
 
@@ -75,16 +75,22 @@
                const date = document.createElement('h6');
                const heading = document.createElement('h2');
                const para = document.createElement('p');
+               const ul = document.createElement('ul');
+                const li = document.createElement('li');
+
                
 
                date.textContent = entry.date;
                heading.textContent = entry.title;
                para.textContent = entry.content;
+               li.textContent = entry.tags;
+
 
 
                div.appendChild(date);
                div.appendChild(heading);
                div.appendChild(para);
+               div.appendChild(li);
 
                const container = document.getElementById('container');
                container.appendChild(div);

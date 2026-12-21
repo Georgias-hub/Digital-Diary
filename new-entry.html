@@ -38,7 +38,14 @@
                     <input type="text" name="title" id="title" placeholder="Untitled Reflection">
                </div>
 
-               <button id="tag-button"><span><i class="fa-solid fa-plus"></i></span>Add Tag</button>
+               <div class="tags"> 
+               <ul id="tagsDisplay">
+                    
+
+               </ul>
+               <input type="text" name="tag-button" id="tag-button" placeholder ="+   Add Tag">
+               </div>
+              
                <textarea id="content" name="content" placeholder="Begin your reflection..."></textarea>
 
           </form>
@@ -69,6 +76,12 @@
      </div>
 
      <div class=""></div>
+
+     <div id="popUp">
+          <p>Entry Saved</p>
+     </div>
+
+      
 
 
      <footer>
@@ -121,20 +134,61 @@ console.log(entry);
 console.log(myEntries);
     }
 
+
+    //discard
+    function discard(){
+formTitle.value = "";
+formContent.value = "";
+formTags.value = "";
+}
+
+function savePopUp(){
+const bar = document.getElementById('popUp');
+bar.style.display = "block";
+bar.className = "show"
+setTimeout(function() {bar.className = bar.className.replace("show", ""); }, 3000);}
     
 
      //saveData function
- function saveInfo() {
-localStorage.setItem('entries', JSON.stringify(myEntries));}
-
- function saveEntry() {
- getInfo();
- saveInfo();
- }
+     function saveInfo() {
+          localStorage.setItem('entries', JSON.stringify(myEntries));
+     }
 
 
-saveButton.addEventListener('click', saveEntry);
+     function saveEntry(event) {
+          event.preventDefault();
 
+          if (formTitle.value === "" && formContent.value === "") {
+               return;
+          }
+
+          getInfo();
+          saveInfo();
+          discard();
+          savePopUp();
+     }
+
+     saveButton.addEventListener('click', saveEntry);
+
+     const discardBtn = document.getElementById('discard');
+
+     discardBtn.addEventListener('click', function (event) {
+          event.preventDefault();
+          discard();
+     });
+
+
+      const tagsContainer = document.getElementById('tagsDisplay');
+
+
+    formTags.addEventListener("keydown", function(e){
+     if(e.code === "Enter"){
+          const li = document.createElement('li');
+     tagsContainer.appendChild(li);
+     li.textContent = formTags.value;
+     formTags.value = "";
+     }
+     });           
 
 </script>
 

@@ -177,7 +177,7 @@ padding-right: 20px;}
 @media screen and (min-width: 800px) { .title {gap: 20px;}}
 
 
-input {
+#title {
 background-color: rgb(227, 226, 233);
 font-size: 45px;
 font-weight: bold;
@@ -185,12 +185,12 @@ color:black;
 outline: none;
 border: 0px;}
 
-input::placeholder {color: rgb(199, 200, 206);
+#title::placeholder {color: rgb(199, 200, 206);
     font-size: 32px;
 }
 
 
-@media screen and (min-width: 800px) { input::placeholder {font-size: 50px;}}
+@media screen and (min-width: 800px) { #title::placeholder {font-size: 50px;}}
 
 #today {font-size: 13px;
 color: rgb(148, 151, 157);
@@ -198,19 +198,63 @@ font-family: sans-serif, Arial;
 font-weight: 600;
 letter-spacing: 2px;}
 
-#tag-button {border: 0px solid green;
-     border-radius: 8px;
+
+@media screen and (min-width: 800px) { #tag-button{font-size: 14px;}}
+
+
+#tag-button::placeholder {font-size: 14px;
+color:rgb(148, 151, 157);
+text-align: center;
+font-weight: 600;}
+
+.tags {border: 0px solid green;
+display: flex;
+flex-direction: row;
+padding: 0px;
+height: 50px;
+overflow: wrap;
+max-width: 100%;
+padding-left: 18px;}
+
+ul {border: 0px solid pink;
+display: flex;
+flex-direction: row;
+height: auto;
+width: auto;
+max-width: 100%;
+gap: 18px;
+overflow: auto;
+}
+
+li {padding:5px;
+background-color: rgb(164, 164, 167);
+min-width: 90px;
+width: auto;
+list-style: none;
+border-radius: 10px;
+overflow: wrap;
+font-size: 14px;
+text-align: center;
+justify-content: space-evenly;
+align-content: center;
+height:18px;}
+
+#tag-button {
+     border-radius: 10px;
 width: 100px;
 margin-top: 0px;
 margin-left: 20px;
 background-color: rgb(209, 207, 212);
 color: rgb(148, 151, 157);
-padding: 5px;
+padding: 4px;
+height:20px;
 font-weight: 600;
 display: flex;
 gap: 0px;
 justify-content: space-evenly;
 align-content: center;
+outline: none;
+border: none;
 }
 
 textarea {
@@ -290,6 +334,60 @@ font-family: sans-serif;
 border: none;
 padding:10px;
 width: 105px;}
+
+#popUp {padding: 12px;
+min-width: 200px;
+margin-left: -100px;
+background-color: rgb(45, 43, 43);
+visibility: hidden;
+color: aliceblue;
+position: fixed;
+bottom: 70px;
+left: 50%;
+border-radius: 3px;
+text-align: center;}
+
+#popUp.show {visibility: visible;
+-webkit-animation: fadein 0.7s, fadeout 0.7s 2.7s;
+animation: fadein 0.7s, fadeout 0.7s 2.7s;}
+
+@-webkit-keyframes fadein {
+     from {bottom: 0; opacity: 0;}
+     to {bottom:70px; opacity: 1;}
+}
+
+@keyframes fadein {
+     from {bottom: 0; opacity: 0;}
+     to {bottom:70px; opacity: 1;}
+}
+
+
+@-webkit-keyframes fadeout {
+     from {bottom: 70px; opacity: 1;}
+     to {bottom:0; opacity: 0;}
+}
+
+@keyframes fadeout {
+     from {bottom: 70px; opacity: 1;}
+     to {bottom:0; opacity: 0;}
+}
+
+
+#pickATag {padding: 12px;
+min-width: 200px;
+margin-left: -100px;
+background-color: rgb(45, 43, 43);
+visibility: hidden;
+color: aliceblue;
+position: fixed;
+bottom: 70px;
+left: 50%;
+border-radius: 3px;
+text-align: center;}
+
+#pickATag.shown {visibility: visible;
+-webkit-animation: fadein 0.7s, fadeout 0.7s 2.7s;
+animation: fadein 0.7s, fadeout 0.7s 2.7s;}
 
 
 @media screen and (min-width: 900px) {.savebtn {
